@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SQL Query Visualizer</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>SQL Query Visualizer</h1>
+      <p class="app-subtitle">Understand your SQL queries through interactive visualizations</p>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Left Sidebar - SQL Input -->
+      <aside class="sql-input-panel">
+        <div class="input-header">
+          <h3>SQL Query Input</h3>
+          <div class="input-controls">
+            <select id="sampleQueries" class="form-control">
+              <option value="">Select a sample query...</option>
+            </select>
+            <button id="visualizeBtn" class="btn btn--primary">Visualize Query</button>
+          </div>
+        </div>
+        
+        <textarea 
+          id="sqlInput" 
+          class="sql-textarea"
+          placeholder="Enter your SQL query here...
+
+Example:
+SELECT u.name, p.title 
+FROM users u 
+JOIN posts p ON u.id = p.user_id 
+WHERE u.active = 1"
+        ></textarea>
+
+        <!-- Query Info Stats -->
+        <div class="query-info">
+          <div id="queryStats" class="query-stats hidden">
+            <h4>Query Analysis</h4>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-label">Tables:</span>
+                <span id="tableCount" class="stat-value">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">JOINs:</span>
+                <span id="joinCount" class="stat-value">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Conditions:</span>
+                <span id="conditionCount" class="stat-value">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Area - Visualizations -->
+      <main class="visualization-area">
+        <!-- Tab Navigation -->
+        <nav class="tab-navigation">
+          <button class="tab-btn active" data-tab="structure">Query Structure</button>
+          <button class="tab-btn" data-tab="relationships">Table Relationships</button>
+          <button class="tab-btn" data-tab="execution">Execution Flow</button>
+          <button class="tab-btn" data-tab="joins">Join Analysis</button>
+        </nav>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+          <!-- Query Structure Tab -->
+          <div id="structure-tab" class="tab-panel active">
+            <div class="tab-header">
+              <h3>Query Structure Diagram</h3>
+              <p>Visual representation of tables, operations, and data flow</p>
+            </div>
+            <div class="visualization-container">
+              <div class="visualization-controls">
+                <button id="resetZoom" class="btn btn--outline btn--sm">Reset View</button>
+                <button id="autoLayout" class="btn btn--outline btn--sm">Auto Layout</button>
+              </div>
+              <div id="structureDiagram" class="svg-container">
+                <div class="empty-state">
+                  <h4>No Query to Visualize</h4>
+                  <p>Enter a SQL query and click "Visualize Query" to see the structure diagram</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Table Relationships Tab -->
+          <div id="relationships-tab" class="tab-panel">
+            <div class="tab-header">
+              <h3>Table Relationships</h3>
+              <p>Shows how tables are connected through JOINs</p>
+            </div>
+            <div class="visualization-container">
+              <div id="relationshipsDiagram" class="svg-container">
+                <div class="empty-state">
+                  <h4>No Relationships to Display</h4>
+                  <p>Enter a query with JOINs to see table relationships</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Execution Flow Tab -->
+          <div id="execution-tab" class="tab-panel">
+            <div class="tab-header">
+              <h3>Query Execution Flow</h3>
+              <p>Step-by-step breakdown of query execution order</p>
+            </div>
+            <div class="visualization-container">
+              <div id="executionFlow" class="execution-flow">
+                <div class="empty-state">
+                  <h4>No Execution Flow to Show</h4>
+                  <p>Enter a SQL query to see the execution steps</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Join Analysis Tab -->
+          <div id="joins-tab" class="tab-panel">
+            <div class="tab-header">
+              <h3>Join Analysis</h3>
+              <p>Detailed analysis of JOIN operations and their relationships</p>
+            </div>
+            <div class="visualization-container">
+              <div id="joinAnalysis" class="join-analysis">
+                <div class="empty-state">
+                  <h4>No JOINs to Analyze</h4>
+                  <p>Enter a query with JOIN operations to see the analysis</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Bottom Status/Error Panel -->
+    <footer class="status-panel">
+      <div id="statusMessages" class="status-messages"></div>
+    </footer>
+  </div>
+
+  <!-- Tooltip -->
+  <div id="tooltip" class="tooltip hidden">
+    <div class="tooltip-content"></div>
+  </div>
+
+  <!-- JS File -->
+  <script src="app.js"></script>
+</body>
+</html>
